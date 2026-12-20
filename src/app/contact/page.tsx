@@ -56,13 +56,10 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-24">
           <p className="eyebrow text-mark">문의</p>
           <h1 className="display mt-5 text-4xl md:text-5xl">
-            필요한 연락처와
-            <br />
-            자료를 한곳에
+            설계·감리 프로젝트 문의
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-soft">
-            전화·메일·지명원·오시는 길·문의 폼을 모아 두었습니다. 용도와 일정만 남겨 주셔도
-            됩니다.
+            건물 용도와 현장 위치, 필요한 분야와 예상 일정을 알려 주시면 상담 범위를 맞추는 데 도움이 됩니다. 아직 정해지지 않은 항목은 남기지 않으셔도 됩니다.
           </p>
         </div>
       </section>
@@ -150,7 +147,9 @@ export default function ContactPage() {
             <p className="mt-2 text-sm text-ink-soft">
               회사명 · 담당자 · 연락처 · 문의내용을 남겨 주세요.
             </p>
-            <ContactForm />
+            <div id="project-inquiry" className="scroll-mt-24">
+              <ContactForm />
+            </div>
           </div>
         </div>
       </section>

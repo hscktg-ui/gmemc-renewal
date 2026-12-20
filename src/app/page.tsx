@@ -5,52 +5,55 @@ import {
   careers,
   company,
   differentiators,
-  landmarks,
   processSteps,
   projects,
   stats,
 } from "@/lib/site";
 
-const featured = landmarks.length
-  ? [...landmarks, ...projects.filter((p) => !p.landmark)].slice(0, 6)
-  : projects.slice(0, 6);
+const representativeIds = ["leisure-paganica", "public-mapo", "other-zoom"];
+const featured = representativeIds.flatMap((id) => projects.filter((project) => project.id === id));
 
 export default function HomePage() {
   return (
     <>
-      <section className="relative isolate min-h-[calc(100svh-3.5rem)] overflow-hidden md:min-h-[calc(100svh-4rem)]">
-        <Image
-          src="/assets/hero-paganica-hq.jpg"
-          alt="파가니카 CC"
-          fill
-          priority
-          className="animate-pan object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-mark-deep/90 via-mark-deep/58 to-mark-deep/28" />
-        <div className="absolute inset-0 bg-gradient-to-t from-mark-deep/75 via-transparent to-mark-deep/25" />
-
-        <div className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-7xl flex-col justify-end px-5 pb-16 pt-28 md:min-h-[calc(100svh-4rem)] md:px-8 md:pb-24 md:pt-32">
-          <p className="eyebrow animate-fade text-white/60">
-            {company.legalName} · {company.region}
-          </p>
-          <h1 className="display animate-rise mt-5 max-w-3xl text-5xl text-white md:text-6xl lg:text-7xl">
-            {company.name}
-          </h1>
-          <p className="animate-rise-2 mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
-            {company.heroLead}
-          </p>
-          <p className="animate-rise-2 mt-3 max-w-xl text-sm text-white/55">
-            {company.specialty}
-          </p>
-          <div className="animate-rise-3 mt-10 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn-on-dark">
-              상담 문의
-            </Link>
-            <Link href="/project" className="btn-ghost-light">
-              실적 보기
+      <section className="bg-mark-deep text-white">
+        <div className="mx-auto grid max-w-7xl gap-9 px-5 pb-10 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[1fr_0.92fr] lg:items-end lg:gap-14 lg:px-8 lg:pb-16 lg:pt-24">
+          <div>
+            <p className="eyebrow text-white/75">{company.legalName} · {company.region}</p>
+            <h1 className="display mt-5 max-w-[15ch] break-keep text-[clamp(2.05rem,5.25vw,4.5rem)] leading-[1.12] text-white">
+              전기·통신·소방·기계,<br />설계부터 감리까지
+            </h1>
+            <p className="mt-5 max-w-[34rem] break-keep text-[15px] leading-relaxed text-white/80 md:text-lg">
+              전문소방을 포함한 네 분야를 한 팀에서 검토합니다. 건물 용도와 현장 일정에 맞춰 필요한 용역 범위를 잡습니다.
+            </p>
+            <p className="mt-6 border-l-2 border-white/40 pl-4 text-sm leading-relaxed text-white/85">
+              <strong className="mr-2 text-xl font-semibold text-white">1,200여 건</strong>설계·감리 수행 실적
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3" aria-label="프로젝트 검토 바로가기">
+              <Link href="/contact#project-inquiry" className="btn-on-dark min-h-11 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                프로젝트 문의
+              </Link>
+              <a href={company.nominationUrl} target="_blank" rel="noopener noreferrer"
+                aria-label="지명원 보기 (새 창)"
+                className="btn-ghost-light min-h-11 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                지명원 보기 <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <Link href="/project" className="mt-5 inline-block text-sm text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              전체 실적 보기 <span aria-hidden="true">→</span>
             </Link>
           </div>
+          <figure className="min-w-0">
+            <div className="relative aspect-[16/10] overflow-hidden bg-white/5">
+              <Image
+                src="/assets/hero-paganica-hq.jpg" alt="파가니카 CC 전경" fill priority
+                className="object-cover" sizes="(min-width: 1024px) 45vw, 100vw"
+              />
+            </div>
+            <figcaption className="mt-3 border-t border-white/20 pt-3 text-sm text-white/80">
+              대표 실적 <span aria-hidden="true">/</span> 파가니카 CC · 경기 · 골프·클럽
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -149,34 +152,22 @@ export default function HomePage() {
               전체 실적
             </Link>
           </div>
-          <div className="mt-14 grid gap-2 md:grid-cols-12 md:gap-3">
-            {featured.map((project, i) => {
-              const wide = i === 0 || i === 3;
-              return (
-                <article
-                  key={project.id}
-                  className={`group relative overflow-hidden ${
-                    wide ? "md:col-span-7 aspect-[16/10]" : "md:col-span-5 aspect-[4/3]"
-                  }`}
-                >
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition duration-700 group-hover:scale-[1.03]"
-                    sizes="(max-width:768px) 100vw, 55vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-mark-deep/85 via-mark-deep/20 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-                    <p className="text-xs text-white/65">
-                      {project.region} · {project.scale}
-                    </p>
-                    <p className="mt-1 text-lg font-semibold text-white">{project.title}</p>
-                  </div>
-                </article>
-              );
-            })}
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {featured.map((project) => (
+              <article key={project.id} className="overflow-hidden border border-line bg-white">
+                <div className="relative aspect-[4/3] bg-field">
+                  <Image src={project.image} alt={project.title} fill className="object-cover" sizes="(min-width: 768px) 33vw, 100vw" />
+                </div>
+                <div className="px-5 pb-6 pt-5">
+                  <p className="text-sm text-ink-soft">{project.region} · {project.scale}</p>
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-ink">{project.title}</h3>
+                </div>
+              </article>
+            ))}
           </div>
+          <p className="mt-6 text-sm leading-relaxed text-ink-soft">
+            비슷한 용도의 현장을 찾으시나요? <Link href="/project" className="underline underline-offset-4">전체 실적에서 건물 용도별로 살펴보세요.</Link>
+          </p>
         </div>
       </section>
 
