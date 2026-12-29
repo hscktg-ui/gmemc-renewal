@@ -143,9 +143,9 @@ export default function ContactPage() {
           </div>
 
           <div className="border border-line bg-white p-6 md:p-8">
-            <h2 className="text-xl font-semibold tracking-tight">온라인 문의</h2>
+            <h2 className="text-xl font-semibold tracking-tight">이메일 문의</h2>
             <p className="mt-2 text-sm text-ink-soft">
-              회사명 · 담당자 · 연락처 · 문의내용을 남겨 주세요.
+              필요한 내용을 이메일로 보내거나 전화로 상담해 주세요.
             </p>
             <div id="project-inquiry" className="scroll-mt-24">
               <ContactForm />

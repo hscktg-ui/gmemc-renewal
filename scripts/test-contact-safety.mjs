@@ -1,0 +1,20 @@
+// Offline source regression for the inquiry entry. No actual contact or delivery.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const component = read("src/components/ContactForm.tsx");
+const page = read("src/app/contact/page.tsx");
+const site = read("src/lib/site.ts");
+assert.match(site, /email:\s*"gmemc@naver\.com"/u);
+assert.match(site, /phone:\s*"031-938-0999"/u);
+assert.ok(component.includes('import { company } from "@/lib/site"'));
+assert.ok(component.includes('mailto:${company.email}?subject=${encodeURIComponent('));
+assert.ok(component.includes('tel:${company.phone}'));
+assert.ok(component.includes('이메일 작성하기') && component.includes('메일에서 보내기를 완료해야 문의가 전달됩니다.'));
+assert.ok(component.includes('이 홈페이지에서는 문의 내용이 접수되거나 저장되지 않습니다.'));
+assert.doesNotMatch(component, /<form\b|<input\b|<textarea\b|setSent|접수되었습니다|onSubmit|fetch\(|XMLHttpRequest|localStorage|sessionStorage/u);
+assert.match(page, /이메일 문의<\/h2>/u);
+assert.match(page, /id="project-inquiry"[^>]*>\s*<ContactForm\s*\/\s*>/u);
+assert.match(page, /tel:\$\{company\.phone\}/u);
+assert.match(page, /mailto:\$\{company\.email\}/u);
+console.log("PASS: contact anchor, shared official email/phone, explicit manual send, no form or false receipt");
